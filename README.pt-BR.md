@@ -38,7 +38,7 @@ Nem todos os recursos são instalados automaticamente: cada repositório pode te
 
 ## Acompanhando os projetos
 
-O [Repo Control Center](https://github.com/rodri-oliveira-dev/repo-status-dashboard) complementa este repositório com um [painel público](https://rodri-oliveira-dev.github.io/repo-status-dashboard/) para acompanhar builds, segurança, releases, atividade e versões das tecnologias. Ele coleta informações públicas de forma independente, sem controlar as automações daqui.
+O [Repo Control Center](https://github.com/rodri-oliveira-dev/repo-status-dashboard) complementa este repositório com um [painel público](https://rodrioliveira.com/repo-status-dashboard/) para acompanhar builds, segurança, releases, atividade e versões das tecnologias. Ele coleta informações públicas de forma independente, sem controlar as automações daqui.
 
 ## Quer conhecer os detalhes?
 

@@ -38,7 +38,7 @@ Not every feature is installed automatically. Each repository can keep its own s
 
 ## Keeping track of the projects
 
-The [Repo Control Center](https://github.com/rodri-oliveira-dev/repo-status-dashboard) is a complementary [public dashboard](https://rodri-oliveira-dev.github.io/repo-status-dashboard/) for following builds, security, releases, activity and technology versions across my repositories. It collects public information independently rather than controlling the automations here.
+The [Repo Control Center](https://github.com/rodri-oliveira-dev/repo-status-dashboard) is a complementary [public dashboard](https://rodrioliveira.com/repo-status-dashboard/) for following builds, security, releases, activity and technology versions across my repositories. It collects public information independently rather than controlling the automations here.
 
 ## Explore further
 

@@ -120,3 +120,12 @@ jobs:
           set -Eeuo pipefail
           ruby -c .github/scripts/test-workflow-log-secret-scan.rb
           ruby .github/scripts/test-workflow-log-secret-scan.rb
+
+      - name: Validate consumer log-scan template and Zizmor exception
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          ruby -c .github/scripts/test-workflow-log-scan-template.rb
+          ruby .github/scripts/test-workflow-log-scan-template.rb
+          actionlint -oneline -shellcheck= workflow-templates/secret-scanning-logs.yml
+          bash .github/scripts/test-workflow-log-scan-zizmor.sh

@@ -51,7 +51,7 @@ This catalog covers all **14 files** under `.github/workflows/` as found on `mai
 - **Actions audit:** scheduled runs are read-only; only manual `workflow_dispatch` with `apply_fixes=true` enables allowlisted draft remediation PRs. A legacy runtime declaration does not prove runtime failure.
 - **Sonar:** syncs existing labeled **GitHub issues**, not raw SonarCloud findings.
 - **Secret scan:** consumer adoption requires a local caller workflow; `clean` is not a universal coverage guarantee.
-- **Releases:** `.github/reusable-workflows/VERSION` declares `v1.2.0`. Publication is manual, not every merge.
+- **Releases:** `.github/reusable-workflows/VERSION` declares `v1.6.0`. Publication is manual, not every merge.
 - **Dependabot:** is **not one of the 14 workflows**. Its [configuration](../.github/dependabot.yml) runs Tuesday 10:00, proposes reviewable GitHub Actions updates and never auto-merges.
 
 ## Triggers and authority

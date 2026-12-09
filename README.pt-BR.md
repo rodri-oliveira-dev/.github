@@ -43,7 +43,7 @@ O [Repo Control Center](https://github.com/rodri-oliveira-dev/repo-status-dashbo
 ## Quer conhecer os detalhes?
 
 - [**Arquitetura:**](docs/architecture.pt-BR.md) como as partes se conectam, com diagramas.
-- [**Automações:**](docs/workflow-catalog.pt-BR.md) catálogo dos 13 workflows e suas responsabilidades.
+- [**Automações:**](docs/workflow-catalog.pt-BR.md) catálogo dos 14 workflows e suas responsabilidades.
 - [**Fluxos ilustrados:**](docs/automation-flows.pt-BR.md) o que acontece em cada processo, passo a passo.
 - [**Operação:**](docs/operations.pt-BR.md) como executar, investigar falhas e recuperar automações.
 

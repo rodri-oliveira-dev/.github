@@ -7,29 +7,52 @@ histórico Git; não substitui o Secret Scanning nativo nem cria alertas nativos
 
 ## Adoption / Adoção
 
-Create a local caller on the consumer's default branch. Replace
-the example workflow names with the exact names to monitor, and replace
-REVIEWED_COMMIT_SHA with the full SHA of the reviewed control-plane release.
-Do not include the caller itself in the list.
+Copy the [canonical consumer template](../workflow-templates/secret-scanning-logs.yml)
+to the consumer's .github/workflows/secret-scanning-logs.yml on its default branch.
+Replace only the sample CI workflow name with the exact source names;
+never include the caller itself. The template release v1.7.0 intentionally
+pins the unchanged scanner from the reviewed v1.6.0 release by full SHA.
+No automatic rollout is performed; personal repositories can copy the file
+even if GitHub does not offer the template in its Actions UI.
 
-Crie o caller na branch padrão do consumidor. Substitua os nomes pelos
-workflows reais e REVIEWED_COMMIT_SHA pelo SHA completo da release revisada.
-Não inclua o próprio caller na lista.
+Copie o [template oficial](../workflow-templates/secret-scanning-logs.yml)
+para .github/workflows/secret-scanning-logs.yml na branch padrão do consumidor.
+Troque apenas o nome de exemplo CI pelos nomes reais; nunca inclua o próprio
+caller. A release do template v1.7.0 fixa intencionalmente por SHA completo
+o scanner inalterado da release revisada v1.6.0. A adoção não é automática;
+contas pessoais podem copiar o arquivo mesmo sem template na interface.
 
-```yaml
-name: Secret scanning - workflow logs
-on:
-  workflow_run:
-    workflows: ["Deploy", "CI"]
-    types: [completed]
-permissions:
-  actions: read
-jobs:
-  scan:
-    uses: rodri-oliveira-dev/.github/.github/workflows/secret-scanning-logs.yml@REVIEWED_COMMIT_SHA
-    with:
-      run_id: ${{ github.event.workflow_run.id }}
-```
+## Security decision / Decisão de segurança
+
+Zizmor's [dangerous-triggers](https://docs.zizmor.sh/audits/#dangerous-triggers)
+audit flags workflow_run because it may have more privileges than the source
+run, including runs from forks. Post-run scanning needs this event to access
+the completed run's logs. Accept only this single inline exception on the
+on line in the canonical caller; do not disable the rule globally or
+lower security thresholds. The contract requires one read-only job with an
+immutable reviewed pin, no inherited secrets, checkout, cache, writes or
+build artifacts. Logs are untrusted and scanned as data, with bounded archive
+handling, sanitized results and cleanup. The residual risk includes parser
+or scanner vulnerabilities, resource exhaustion and malicious log content.
+Any change to these assumptions, permissions, trigger or pin requires a
+new security review. Consumers must retain their existing security checks;
+the template contract and Zizmor positive/negative fixtures run in central CI.
+This is a narrowly scoped risk acceptance, not a claim that the trigger
+is inherently safe.
+
+O audit dangerous-triggers sinaliza workflow_run porque pode executar
+com privilégios superiores ao workflow original, inclusive a partir de forks.
+A análise após conclusão precisa desse evento para ler os logs. Aceite apenas
+a supressão inline da regra na linha on do caller oficial; não desabilite
+globalmente a regra nem reduza os limites do gate. O contrato exige um job
+somente leitura, SHA imutável revisado, sem secrets herdados, checkout, cache,
+escrita ou artefatos de build. Logs são dados não confiáveis, com limites de
+descompactação, saída sanitizada e limpeza. Riscos residuais incluem falhas
+de parser/scanner, exaustão de recursos e conteúdo malicioso dos logs.
+Qualquer mudança dessas premissas, permissões, evento ou SHA exige nova
+revisão de segurança. Preserve os checks dos consumidores. O CI central
+valida o contrato e fixtures positivas/negativas do Zizmor. A exceção é uma
+aceitação de risco restrita, não uma afirmação de segurança intrínseca.
 
 The source event must be a completed run in the same repository; each rerun
 uses its exact attempt. No checkout, secrets inheritance, PAT, write access,

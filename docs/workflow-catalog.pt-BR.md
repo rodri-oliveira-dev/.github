@@ -51,7 +51,7 @@ Este catálogo cobre os **14 arquivos** em `.github/workflows/`, conforme a bran
 - **Auditoria de Actions:** execução agendada somente leitura; apenas `workflow_dispatch` com `apply_fixes=true` habilita PRs draft de correção por allowlist. Sinais de runtime legado não provam falha em execução.
 - **Sonar:** sincroniza **issues do GitHub** já rotuladas; não consulta diretamente o SonarCloud para gerar problemas.
 - **Secret scan:** o consumidor precisa de um workflow caller local; `clean` significa ausência de achados no escopo verificado, não cobertura universal.
-- **Releases:** o arquivo `.github/reusable-workflows/VERSION` declara `v1.6.0`. Publicação exige workflow manual, não ocorre a cada merge.
+- **Releases:** o arquivo `.github/reusable-workflows/VERSION` declara `v1.7.0`. Publicação exige workflow manual, não ocorre a cada merge.
 - **Dependabot:** não é um destes 14 workflows. Sua [configuração](../.github/dependabot.yml) executa terça às 10h, propõe PRs de GitHub Actions e não faz merge.
 
 ## Gatilhos e autoridade

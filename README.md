@@ -43,7 +43,7 @@ The [Repo Control Center](https://github.com/rodri-oliveira-dev/repo-status-dash
 ## Explore further
 
 - [**Architecture:**](docs/architecture.md) how the components fit together, with diagrams.
-- [**Automation catalog:**](docs/workflow-catalog.md) all 13 workflows and their responsibilities.
+- [**Automation catalog:**](docs/workflow-catalog.md) all 14 workflows and their responsibilities.
 - [**Visual workflows:**](docs/automation-flows.md) step-by-step diagrams of the main processes.
 - [**Operations:**](docs/operations.md) how to run, troubleshoot and safely recover automations.
 

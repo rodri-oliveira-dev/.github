@@ -2,7 +2,7 @@
 
 > [English](workflow-catalog.md) · [Arquitetura](architecture.pt-BR.md) · [Fluxos](automation-flows.pt-BR.md) · [Operação](operations.pt-BR.md)
 
-Este catálogo cobre os **13 arquivos** em `.github/workflows/`, conforme a branch `main` de 29/10/2026. Horários em São Paulo (UTC−03): o cron real é expresso em UTC, não acompanha mudanças sazonais de fuso. A tabela descreve configuração, não comprova execução bem-sucedida.
+Este catálogo cobre os **14 arquivos** em `.github/workflows/`, conforme a branch `main` de 09/12/2026. Horários em São Paulo (UTC−03): o cron real é expresso em UTC, não acompanha mudanças sazonais de fuso. A tabela descreve configuração, não comprova execução bem-sucedida.
 
 ## Inventário completo
 
@@ -17,6 +17,7 @@ Este catálogo cobre os **13 arquivos** em `.github/workflows/`, conforme a bran
 | [`dotnet-sdk-sync-privacy-validation.yml`](../.github/workflows/dotnet-sdk-sync-privacy-validation.yml) | Verifica privacidade da sincronização de SDK | PR / push `main` selecionados; manual |
 | [`dotnet-sdk-sync.yml`](../.github/workflows/dotnet-sdk-sync.yml) | Atualiza apenas patch de SDK no `global.json` da raiz e no mesmo canal | Segunda 09h; manual |
 | [`reusable-secret-scan.yml`](../.github/workflows/reusable-secret-scan.yml) | Scanner reutilizável e independente de linguagem para histórico Git | `workflow_call`; manual |
+| [`secret-scanning-logs.yml`](../.github/workflows/secret-scanning-logs.yml) | Scanner de logs de workflows concluídos | `workflow_call` via `workflow_run`; [adoção](workflow-log-secret-scanning.md) |
 | [`reusable-workflow-release.yml`](../.github/workflows/reusable-workflow-release.yml) | Publicação manual de tags SemVer, release e alias major | Manual somente na `main` |
 | [`sonar-project-sync.yml`](../.github/workflows/sonar-project-sync.yml) | Adiciona issues abertas rotuladas Sonar Quality Issues no Project #1 | Diário 06h; pushes selecionados na `main`; manual |
 | [`sync-agent-skills.yml`](../.github/workflows/sync-agent-skills.yml) | Espelha quatro skills upstream na governança central | Segunda 09h20; manual |
@@ -35,6 +36,7 @@ Este catálogo cobre os **13 arquivos** em `.github/workflows/`, conforme a bran
 | [`dotnet-sdk-sync-privacy-validation.yml`](../.github/workflows/dotnet-sdk-sync-privacy-validation.yml) | `contents: read` | Check `Validate SDK sync privacy` |
 | [`dotnet-sdk-sync.yml`](../.github/workflows/dotnet-sdk-sync.yml) | GitHub App Contents/PRs write | Summary por repositório; PR sem merge; `dry_run=false` padrão manual |
 | [`reusable-secret-scan.yml`](../.github/workflows/reusable-secret-scan.yml) | Caller `contents: read`, não requer secret do consumidor | Clean/findings/coverage-failure/tool-failure e SARIF redigido |
+| [`secret-scanning-logs.yml`](../.github/workflows/secret-scanning-logs.yml) | `actions: read`; sem checkout, secrets ou escrita | Status e resumo sanitizado, sem artefatos |
 | [`reusable-workflow-release.yml`](../.github/workflows/reusable-workflow-release.yml) | Job `contents: write` | Tag imutável de versão e alias major móvel compatível |
 | [`sonar-project-sync.yml`](../.github/workflows/sonar-project-sync.yml) | PAT clássico `PROJECTS_TOKEN`, escopo `project` | Visão filtrada e inclusão de issues ausentes |
 | [`sync-agent-skills.yml`](../.github/workflows/sync-agent-skills.yml) | Token GitHub App; PR central | Um PR revisável; inputs `source_ref`/`dry_run` |
@@ -49,8 +51,8 @@ Este catálogo cobre os **13 arquivos** em `.github/workflows/`, conforme a bran
 - **Auditoria de Actions:** execução agendada somente leitura; apenas `workflow_dispatch` com `apply_fixes=true` habilita PRs draft de correção por allowlist. Sinais de runtime legado não provam falha em execução.
 - **Sonar:** sincroniza **issues do GitHub** já rotuladas; não consulta diretamente o SonarCloud para gerar problemas.
 - **Secret scan:** o consumidor precisa de um workflow caller local; `clean` significa ausência de achados no escopo verificado, não cobertura universal.
-- **Releases:** o arquivo `.github/reusable-workflows/VERSION` declara `v1.1.0`. Publicação exige workflow manual, não ocorre a cada merge.
-- **Dependabot:** não é um destes 13 workflows. Sua [configuração](../.github/dependabot.yml) executa terça às 10h, propõe PRs de GitHub Actions e não faz merge.
+- **Releases:** o arquivo `.github/reusable-workflows/VERSION` declara `v1.2.0`. Publicação exige workflow manual, não ocorre a cada merge.
+- **Dependabot:** não é um destes 14 workflows. Sua [configuração](../.github/dependabot.yml) executa terça às 10h, propõe PRs de GitHub Actions e não faz merge.
 
 ## Gatilhos e autoridade
 

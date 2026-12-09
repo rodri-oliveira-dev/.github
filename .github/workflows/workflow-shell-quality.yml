@@ -113,3 +113,10 @@ jobs:
           set -Eeuo pipefail
           bash -n .github/scripts/test-reusable-workflow-release.sh
           bash .github/scripts/test-reusable-workflow-release.sh
+
+      - name: Verify workflow log secret scanner and archive fixtures
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          ruby -c .github/scripts/test-workflow-log-secret-scan.rb
+          ruby .github/scripts/test-workflow-log-secret-scan.rb

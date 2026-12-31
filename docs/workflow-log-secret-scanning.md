@@ -91,3 +91,21 @@ possíveis. Não bloqueia o deploy original, não valida credenciais no provedor
 nem faz rotação automática. Revise os logs originais de forma privada e
 revogue/rotacione credenciais expostas. Não publique valores em issues.
 Aplicam-se os limites de encadeamento de workflow_run do GitHub.
+
+## Portfolio exception identity / Identidade da exceção do portfólio
+
+The existing exact-hash exceptions for verified public IndexNow and Entra
+application metadata are limited to the portfolio repository and to the
+matching pair of source workflow path and repository-scoped workflow ID in the
+validated workflow_run event. Display names (including custom run-name values)
+are not identity. Missing or mismatched metadata preserves the finding; a
+recreated workflow requires review. Site-only remains limited to IndexNow.
+No fingerprint, rule, variable, permission or scanner threshold is broadened.
+
+As exceções existentes por hash exato para metadados públicos verificados do
+IndexNow e do aplicativo Entra ficam limitadas ao repositório do portfólio e
+ao par exato de caminho e ID do workflow de origem no evento workflow_run
+validado. Nomes de exibição não constituem identidade. Metadados ausentes ou
+incompatíveis mantêm o achado; recriar um workflow exige revisão. Site-only
+permanece limitado ao IndexNow. Nenhuma impressão digital, regra, variável,
+permissão ou limite do scanner é ampliado.
